@@ -1,0 +1,23 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "DeployHub demo items API", "version": "1.0.0"},
+  "paths": {
+    "/health": {"get": {"responses": {"200": {"description": "Health"}}}},
+    "/api/items": {
+      "get": {"responses": {"200": {"description": "All items", "content": {"application/json": {
+        "schema": {"type": "array", "items": {"$ref": "#/components/schemas/Item"}}}}}}},
+      "post": {
+        "requestBody": {"required": true, "content": {"application/json": {
+          "schema": {"$ref": "#/components/schemas/NewItem"}}}},
+        "responses": {"201": {"description": "Created", "content": {"application/json": {
+          "schema": {"$ref": "#/components/schemas/Item"}}}}}
+      }
+    }
+  },
+  "components": {"schemas": {
+    "Item": {"type": "object", "required": ["id", "name"],
+             "properties": {"id": {"type": "integer"}, "name": {"type": "string"}}},
+    "NewItem": {"type": "object", "required": ["name"],
+                "properties": {"name": {"type": "string"}}}
+  }}
+}
